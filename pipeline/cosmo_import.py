@@ -1,6 +1,6 @@
 """Convert a car from Cosmo's "Low Poly Cars" pack (cosmo-art.itch.io, user-modified) into a garage body model.
 
-usage: python pipeline/cosmo_import.py <car.fbx> <name> <L> <W> <H> [--ref civic_fd_2008] [--grid 1000x720@40] [--nose -y|+y] [--flat]
+usage: python pipeline/cosmo_import.py <car.fbx> <name> <L> <W> <H> [--ref civic_fd_2008] [--grid 1000x720@40] [--nose -y|+y] [--wide keep|<factor>] [--flat]
 
 LICENCE: the pack may be used in the app but its files may not be redistributed, even edited. So the
 source FBX lives in private/ and the converted model in out/<name>/; both are git-ignored. Only the
@@ -8,7 +8,8 @@ bundled viewer (the app itself) carries the model.
 
 What it does (same contract as kenney_import.py):
   * turns the car so the nose points +Y (the pack's cars face -Y) and the left side is -X;
-  * stretches the BODY to L x W x H (the pack is toy-proportioned: wide, big wheels); the pack's own
+  * scales the BODY to length L and height H; the width follows the length (the pack's own proportions,
+    user's call 29/11: squeezing to the real width made the cabin look pinched); the pack's own
     wheels are dropped, their centres become SOCKET_wheel_FL/FR/RL/RR so our rims mount there;
   * colours faces into our palette. The pack paints by UV into a colour grid (texture-palette.png,
     1000 x 720 px, 40 px cells: 24 hue columns + a grey column). The texture itself isn't needed: each
@@ -39,10 +40,11 @@ def argv():
         if k in a:
             i = a.index(k); opt[k] = a[i + 1]; a = a[:i] + a[i + 2:]
     opt["--flat"] = "--flat" in a; a = [x for x in a if x != "--flat"]
-    if "--wide" in a:                                  # keep some of the pack's chunky width: W x factor
-        i = a.index("--wide"); opt["--wide"] = float(a[i + 1]); a = a[:i] + a[i + 2:]
-    else:
-        opt["--wide"] = 1.0
+    # width: "keep" (default) scales it like the length, so the pack's own proportions survive;
+    # a number squeezes it to W x that number instead (1.0 = the real width)
+    opt["--wide"] = "keep"
+    if "--wide" in a:
+        i = a.index("--wide"); opt["--wide"] = a[i + 1]; a = a[:i] + a[i + 2:]
     return a[0], a[1], float(a[2]) / 1000, float(a[3]) / 1000, float(a[4]) / 1000, opt
 
 
@@ -142,7 +144,9 @@ def main():
 
     # stretch to real size, origin midway between the axles, ground at z = 0
     vs = np.array([v.co[:] for v in bm.verts]); lo, hi = vs.min(0), vs.max(0)
-    k = Vector((W * opt["--wide"] / (hi[0] - lo[0]), L / (hi[1] - lo[1]), H / hi[2]))        # the pack sits its tyres on z = 0
+    ky = L / (hi[1] - lo[1])
+    kx = ky if opt["--wide"] == "keep" else W * float(opt["--wide"]) / (hi[0] - lo[0])
+    k = Vector((kx, ky, H / hi[2]))        # the pack sits its tyres on z = 0
     ys = [c.y for c in WC]; ymid = (max(ys) + min(ys)) / 2 if ys else (lo[1] + hi[1]) / 2
     for v in bm.verts:
         v.co = Vector((v.co.x * k.x, (v.co.y - ymid) * k.y, v.co.z * k.z))

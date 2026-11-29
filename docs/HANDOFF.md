@@ -116,7 +116,7 @@ python3 viewer/build_bundle.py                       # gói mọi thứ vào vie
 
 **Model sedan thử (Cosmo low-poly cars, 28/11):**
 - Nguồn: https://cosmo-art.itch.io/low-poly-cars, user sửa coupe thành sedan. Được dùng trong app, **cấm phân phối lại file kể cả đã sửa** → FBX ở `private/cosmo/`, model đã chuyển ở `out/cosmo_sedan/`, cả hai nằm trong `.gitignore`. Container mới không có: phải xin user gửi lại `sedan.fbx`.
-- Chuyển: `/home/user/.venv/bin/python pipeline/cosmo_import.py private/cosmo/sedan.fbx cosmo_sedan 4540 1750 1450 --ref civic_fd_2008`. Màu lấy theo ô của bảng màu 1000×720, ô 40 px (không cần file texture): ô xám có nhiều mặt hướng lên nhất là sơn, xám tối hơn là nhựa, sáng hơn là kim loại.
+- Chuyển: `/home/user/.venv/bin/python pipeline/cosmo_import.py private/cosmo/sedan.fbx cosmo_sedan 4540 1750 1450 --ref civic_fd_2008`. Bề ngang theo tỉ lệ của model (`--wide keep`, mặc định, ~2,08 m với chiều dài Civic): user chốt 29/11, vì ép về bề ngang thật làm cabin bị bóp. Màu lấy theo ô của bảng màu 1000×720, ô 40 px (không cần file texture): ô xám có nhiều mặt hướng lên nhất là sơn, xám tối hơn là nhựa, sáng hơn là kim loại.
 - `bodyTypes.sedan.model = cosmo_sedan`, `fallback = civic_fd_2008`: viewer tự quay về model loft nếu bản build không có `cosmo_sedan`. Civic FD vẫn dùng model riêng.
 - Đang chờ user duyệt. Bản thử: https://claude.ai/artifact/LNzuQYHZmaPXavfay2x9h6. `viewer/index.html` trong repo build **không** kèm model này.
 
@@ -138,6 +138,7 @@ python3 viewer/build_bundle.py                       # gói mọi thứ vào vie
 | Giá mâm | Theo mức: Phổ thông 6–9,5 tr/bộ (hàng TQ / Thái), Premium 50–85 tr/bộ (hàng Nhật chính hãng, gồm cả mâm 2 mảnh). Nhãn ghi xuất xứ, không ghi tên hãng |
 | Màu mâm | 4 màu: Chrome xám (mặc định), Đồng, Đen, Trắng. Mặt mâm vẽ bằng dải màu khoá `rimkey`, viewer đổi màu + dựng lại độ bóng/kim loại (`recolorRims`). Vành lip của 5 chấu và 3 chấu giữ kim loại đánh bóng. Mâm zin không đổi màu |
 | Xe điện | Chưa hỗ trợ; VF3 để sau |
+| Model pack (Cosmo) | Giữ tỉ lệ của model, không ép về bề ngang thật; số liệu vẫn theo database |
 | Sprite stacking | Đã thử, chưa dùng (ý tưởng: icon trong ô chọn xe) |
 
 ## 6. Việc còn dở
