@@ -215,6 +215,21 @@ details.foot .spec { border-top: 0; padding-top: 0; font-size: 11px; }
 .dk-pass { color: #5fae7a; } .dk-warn { color: #d39a2a; } .dk-risk { color: #e2604a; }
 .price { border: 1px solid var(--accent); border-radius: 4px; padding: 12px; gap: 4px; }
 .price b { font: 600 26px var(--font-data); color: var(--accent); }
+/* both tiers side by side; the picked one is lit, the other stays readable for comparison */
+.ptier { margin: 2px 0 4px; }
+.ptot { display: grid; gap: 2px; }
+.ptot .pt { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; cursor: pointer; }
+.ptot .pt span { font-size: 12px; color: var(--muted); }
+.ptot .pt b { font: 500 16px var(--font-data); color: var(--muted); }
+.ptot .pt.on b { font-size: 20px; font-weight: 600; color: var(--accent); }
+.ptot .pt b { white-space: nowrap; }
+.ptot .pt.on span { color: var(--fg); }
+.det-p { font: 500 12px var(--font-data); color: var(--accent); margin-left: 6px; }
+.br { font: 500 10px var(--font-data); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 0 4px; }
+.br.pro { color: var(--accent); border-color: rgba(242,163,58,.45); }
+table.det-items td.det-ic { width: 30px; color: var(--accent); padding-right: 0; }
+table.det-items th:nth-child(2), table.det-items td:nth-child(2) { text-align: left; }
+table.det-items td:last-child { white-space: nowrap; vertical-align: top; }
 .price-break { font: 12px var(--font-data); color: var(--muted); line-height: 1.6; }
 .dk-list { font-size: 12px; color: var(--muted); line-height: 1.6; }
 .tablewrap { overflow-x: auto; }
@@ -395,7 +410,6 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
       <button type="button" role="tab" data-tab="aero" aria-selected="false"><i data-ic="wind"></i>Khí động</button>
     </div>
     <span class="grow"></span>
-    <div class="tool"><div class="seg small" id="tiers"><button type="button" data-tier="eco">Phổ thông</button><button type="button" data-tier="pro">Premium</button></div></div>
     <button type="button" class="iconbtn" id="collapseBtn" aria-expanded="true" aria-label="Thu gọn bảng"><i data-ic="chev"></i></button>
   </div>
 
@@ -424,7 +438,8 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
     <div class="col">
       <section class="price">
         <span class="label"><i data-ic="tag"></i> Tạm tính</span>
-        <b id="priceTotalX">0 tr</b>
+        <div class="seg small ptier" role="group" aria-label="Mức đồ"><button type="button" data-tier="eco">Phổ thông</button><button type="button" data-tier="pro">Premium</button></div>
+        <div class="ptot" id="priceTotalX"></div>
         <div class="price-break" id="priceBreakX"></div>
         <div class="dk-list" id="dkListX"></div>
       </section>
@@ -453,7 +468,8 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
     <div class="col">
       <section class="price">
         <span class="label"><i data-ic="tag"></i> Tạm tính</span>
-        <b id="priceTotal">0 tr</b>
+        <div class="seg small ptier" role="group" aria-label="Mức đồ"><button type="button" data-tier="eco">Phổ thông</button><button type="button" data-tier="pro">Premium</button></div>
+        <div class="ptot" id="priceTotal"></div>
         <div class="price-break" id="priceBreak"></div>
         <div class="dk-list" id="dkList"></div>
       </section>
@@ -463,7 +479,7 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
   <div id="tab-det" class="tabpane cols4" hidden>
     <div class="col">
       <section><h2 class="label">Dịch vụ tại tiệm</h2><div class="mods" id="detServices"></div></section>
-      <p class="hint">Giá cho sedan; xe lớn hơn tính theo cỡ xe. Đổi Phổ thông / Premium ở góc phải.</p>
+      <p class="hint">Mỗi món một khoảng giá, từ hàng phổ thông tới hàng cao cấp. Dịch vụ tính cho sedan; xe lớn hơn tính theo cỡ xe.</p>
     </div>
     <div class="col det-diy">
       <section>
@@ -476,11 +492,12 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
     <div class="col">
       <section class="price">
         <span class="label"><i data-ic="tag"></i> Tạm tính</span>
-        <b id="priceTotalY">0 tr</b>
+        <div class="seg small ptier" role="group" aria-label="Mức đồ"><button type="button" data-tier="eco">Phổ thông</button><button type="button" data-tier="pro">Premium</button></div>
+        <div class="ptot" id="priceTotalY"></div>
         <div class="price-break" id="priceBreakY"></div>
         <div class="dk-list" id="dkListY"></div>
       </section>
-      <details class="more"><summary>Về giá</summary><p class="note">Giá và thương hiệu là ước lượng thị trường Việt Nam, chưa có nguồn đối chiếu (~). Dịch vụ tính cả công; đồ DIY tính theo chai / bộ, chưa gồm công.</p></details>
+      <details class="more"><summary>Về giá</summary><p class="note">Giá và thương hiệu là ước lượng thị trường Việt Nam, chưa có nguồn đối chiếu (~). Detailing không chia Phổ thông / Premium: hoá chất mua lẻ, trộn hãng tuỳ ý, nên khoảng giá đi từ hàng phổ thông (3M, Sonax, Liqui Moly, Turtle Wax) tới hàng cao cấp (Chemical Guys, Meguiar's). Dịch vụ tính cả công; đồ DIY tính theo chai / bộ, chưa gồm công. Khoản này cộng như nhau vào cả hai tổng Phổ thông và Premium.</p></details>
     </div>
   </div>
 
@@ -553,6 +570,14 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
     smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.2a4.6 4.6 0 0 0 7 0M9 9.6h.01M15 9.6h.01"/>',
     spark: '<path d="M12 3.5l2 5.6 5.5 2.4-5.5 2.4-2 5.6-2-5.6-5.5-2.4 5.5-2.4z"/><path d="M19 3.5v3M17.5 5h3"/>',
     spray: '<path d="M8 10h7v10.5H8z"/><path d="M9.5 10V7h4v3M13.5 7.5h3l1-1.5"/><path d="M19.5 5h.01M19.5 8h.01M21 6.5h.01"/>',
+    bottle: '<path d="M10 3h4v3l1.6 2.2v12.3H8.4V8.2L10 6z"/><path d="M8.4 12.5h7.2"/>',
+    trigger: '<path d="M8 9.5h6.5v11H8z"/><path d="M9.5 9.5V7h4.5l3.5-1v3.5l-3.5-1M11 7V4.5h3"/>',
+    jar: '<path d="M6 9.5h12v10H6z"/><path d="M5 6h14v3.5H5zM9 14h6"/>',
+    bucket: '<path d="M5 8.5h14l-1.6 12H6.6z"/><path d="M5 8.5a7 4.5 0 0 1 14 0"/>',
+    brush: '<path d="M4 20.5 10 14.5"/><path d="m10 14.5-2-2 6.5-6.5 4 4-6.5 6.5z"/><path d="m14.5 6 4 4M16.5 4l4 4"/>',
+    towel: '<path d="M5 4.5h10.5v15H5z"/><path d="M15.5 4.5a3 3 0 0 1 3 3v12h-3M5 10h10.5"/>',
+    machine: '<circle cx="9" cy="15" r="5"/><path d="M9 10V5h9.5v4H14M14 9v2.5"/>',
+    box: '<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="m4 8 8 4 8-4M12 12v9"/>',
     trash: '<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5.5M14 11v5.5"/>',
     q: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/>',
   };

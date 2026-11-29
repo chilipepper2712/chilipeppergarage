@@ -1,6 +1,6 @@
 """Convert a car from Cosmo's "Low Poly Cars" pack (cosmo-art.itch.io, user-modified) into a garage body model.
 
-usage: python pipeline/cosmo_import.py <car.fbx> <name> <L> <W> <H> [--ref civic_fd_2008] [--grid 1000x720@40] [--nose -y|+y] [--wide keep|<factor>] [--flat]
+usage: python pipeline/cosmo_import.py <car.fbx|car.blend> <name> <L> <W> <H> [--ref civic_fd_2008] [--grid 1000x720@40] [--nose -y|+y] [--wide keep|<factor>] [--flat]
 
 LICENCE: the pack may be used in the app but its files may not be redistributed, even edited. So the
 source FBX lives in private/ and the converted model in out/<name>/; both are git-ignored. Only the
@@ -98,8 +98,13 @@ def pixel_texture(ob, png):
 
 def main():
     src, name, L, W, H, opt = argv()
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.fbx(filepath=os.path.abspath(src))
+    if src.lower().endswith(".blend"):                 # the user's own edit, saved straight from Blender
+        bpy.ops.wm.open_mainfile(filepath=os.path.abspath(src))
+        for o in list(bpy.context.scene.objects):
+            if o.type not in ("MESH",): bpy.data.objects.remove(o)
+    else:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        bpy.ops.import_scene.fbx(filepath=os.path.abspath(src))
     bpy.context.view_layer.update()
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
     wheels = [o for o in meshes if o.name.lower().startswith("wheel")]
@@ -155,13 +160,15 @@ def main():
         v.co = Vector((v.co.x * k.x, (v.co.y - ymid) * k.y, v.co.z * k.z))
     bm.normal_update()
     ys2 = [v.co.y for v in bm.verts]; yF, yR = max(ys2), min(ys2)
-    # which grey cell is the paint: the one covering most upward-facing area
+    # which cell is the paint: the one covering most upward-facing area (any column: the sedan is painted
+    # from a grey cell, the hatchback from a red one)
     up = {}
     for i, f in enumerate(bm.faces):
-        col, row = grid_cell(f)
-        if col == GREY_COL and mats[i].lower().startswith("metallic") and f.normal.z > 0.6: up[row] = up.get(row, 0) + f.calc_area()
-    paint_row = max(up, key=up.get) if up else None
-    print("paint = grey row", paint_row, {r: round(a, 2) for r, a in sorted(up.items())})
+        if mats[i].lower().startswith(("glass", "light")) or f.normal.z <= 0.6: continue
+        gc = grid_cell(f); up[gc] = up.get(gc, 0) + f.calc_area()
+    paint_cell = max(up, key=up.get) if up else None
+    paint_row = paint_cell[1] if paint_cell and paint_cell[0] == GREY_COL else 9   # greys darker than this read as plastic
+    print("paint cell (col, row)", paint_cell, {c: round(a, 2) for c, a in sorted(up.items(), key=lambda t: -t[1])[:5]})
 
     stats = {}
     rl = bm.faces.layers.int.new("role")
@@ -175,9 +182,11 @@ def main():
             cls = "#3d8494" if nz > 0.4 else "#17414d"
         elif m.startswith("light"):
             cls = "#dfe2e5" if front else "#d3262b" if rear else "#e08a1c"
-        elif col == GREY_COL and row == paint_row:      # body paint, shaded by face angle so the facets read
+        elif (col, row) == paint_cell:                  # body paint, shaded by face angle so the facets read
             cls = blue[3] if nz > 0.25 else blue[2] if nz > -0.3 else blue[1]   # one step only: scene lights do the rest
-        elif col == GREY_COL and paint_row is not None and row > paint_row:   # darker grey: plastic trim / underbody
+        elif col == GREY_COL and row <= 2 and front:      # near-white at the nose: head lamps
+            cls = "#dfe2e5"
+        elif col == GREY_COL and row > paint_row:         # darker grey: plastic trim / underbody
             cls = "#111113" if c.z < 0.3 or nz < -0.5 else "#1c1d22"
         elif col == GREY_COL:                          # lighter grey: bare metal, chrome
             cls = "#b3b8bf" if row <= 6 else "#878c94"

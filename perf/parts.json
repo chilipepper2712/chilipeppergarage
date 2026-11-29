@@ -1167,7 +1167,7 @@
   }
  },
  "detailing": {
-  "_note": "Giá ước lượng thị trường Việt Nam 2026, chưa có nguồn (~). Dịch vụ tính cho sedan, xe lớn nhân hệ số size. Đồ DIY tính bằng nghìn đồng mỗi chai / bộ.",
+  "_note": "Giá ước lượng thị trường Việt Nam 2026, chưa có nguồn (~): một khoảng từ hàng phổ thông tới hàng cao cấp, không chia mức. Dịch vụ tính cho sedan, xe lớn nhân hệ số cỡ xe. Đồ DIY tính bằng nghìn đồng mỗi chai / bộ.",
   "size": {
    "sedan": 1.0,
    "hatch": 0.95,
@@ -1182,66 +1182,39 @@
     "label": "Phủ gầm",
     "dk": "pass",
     "note": "Chống gỉ, bớt ồn vọng từ gầm.",
-    "tiers": {
-     "eco": {
-      "price": [
-       1.2,
-       2
-      ],
-      "brand": "Phủ gầm cao su non phổ thông"
-     },
-     "pro": {
-      "price": [
-       2.5,
-       4
-      ],
-      "brand": "Tectyl, 3M"
-     }
-    }
+    "price": [
+     1.2,
+     4
+    ],
+    "eco": "phủ cao su non phổ thông",
+    "pro": "Tectyl, 3M",
+    "ic": "car"
    },
    {
     "key": "tint",
     "label": "Dán phim cách nhiệt",
     "dk": "warn",
     "note": "Kính lái nên chọn phim sáng; phim quá tối dễ bị nhắc khi đăng kiểm.",
-    "tiers": {
-     "eco": {
-      "price": [
-       4,
-       8
-      ],
-      "brand": "Ntech, phim phổ thông"
-     },
-     "pro": {
-      "price": [
-       12,
-       30
-      ],
-      "brand": "3M Crystalline, Llumar, V-Kool"
-     }
-    }
+    "price": [
+     4,
+     30
+    ],
+    "eco": "Ntech, phim phổ thông",
+    "pro": "3M Crystalline, Llumar, V-Kool",
+    "ic": "square"
    },
    {
     "key": "coating",
     "label": "Phủ nano / ceramic tại tiệm",
     "dk": "pass",
     "note": "Thường gồm rửa, tẩy bề mặt và đánh bóng nhẹ trước khi phủ.",
-    "tiers": {
-     "eco": {
-      "price": [
-       3,
-       6
-      ],
-      "brand": "Ceramic 1 lớp, hãng phổ thông"
-     },
-     "pro": {
-      "price": [
-       10,
-       25
-      ],
-      "brand": "Gtechniq, Gyeon, Ceramic Pro (nhiều lớp)"
-     }
-    }
+    "price": [
+     3,
+     25
+    ],
+    "eco": "ceramic 1 lớp, hãng phổ thông",
+    "pro": "Gtechniq, Gyeon, Ceramic Pro (nhiều lớp)",
+    "ic": "spark"
    }
   ],
   "diy": {
@@ -1249,218 +1222,272 @@
     "shampoo": {
      "label": "Nước rửa xe pH trung tính",
      "price": [
-      150,
-      400
+      120,
+      450
      ],
-     "brands": "Meguiar's Gold Class, Sonax, Chemical Guys"
+     "eco": "Sonax, Turtle Wax, Liqui Moly",
+     "pro": "Chemical Guys, Meguiar's",
+     "ic": "bottle"
     },
     "tar": {
      "label": "Tẩy nhựa đường, keo",
      "price": [
-      180,
-      350
+      150,
+      450
      ],
-     "brands": "Sonax, Turtle Wax"
+     "eco": "3M, Sonax, Turtle Wax",
+     "pro": "Chemical Guys, Meguiar's",
+     "ic": "trigger"
     },
     "iron": {
      "label": "Tẩy bụi sắt, bụi phanh",
      "price": [
-      350,
+      300,
       650
      ],
-     "brands": "CarPro IronX, Gyeon Iron"
+     "eco": "Sonax",
+     "pro": "Chemical Guys, Meguiar's",
+     "ic": "trigger"
     },
     "clay": {
      "label": "Đất sét tẩy bề mặt sơn",
      "price": [
-      300,
-      600
+      250,
+      650
      ],
-     "brands": "Meguiar's Smooth Surface, Sonax"
+     "eco": "Sonax, 3M",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "jar"
     },
     "lube": {
      "label": "Dung dịch bôi trơn đất sét / lau nhanh",
      "price": [
-      250,
+      200,
       450
      ],
-     "brands": "CarPro, Meguiar's Quik Detailer"
+     "eco": "Sonax",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "trigger"
     },
     "compound": {
      "label": "Kem đánh bóng (cắt + hoàn thiện)",
      "price": [
-      500,
+      350,
       1000
      ],
-     "brands": "Meguiar's M105/M205, Menzerna"
+     "eco": "3M, Sonax",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "bottle"
     },
     "polisher": {
      "label": "Máy đánh bóng DA + pad",
      "price": [
-      2500,
-      6000
+      2000,
+      7000
      ],
-     "brands": "Rupes, Maxshine, Shinemate"
+     "eco": "máy DA phổ thông",
+     "pro": "Meguiar's MT300, Chemical Guys TORQX",
+     "ic": "machine"
     },
     "wax_paste": {
      "label": "Wax carnauba dạng sáp",
      "price": [
-      500,
+      300,
       900
      ],
-     "brands": "Meguiar's Ultimate Wax, Collinite 476S"
+     "eco": "Turtle Wax, Sonax, Liqui Moly",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "jar"
     },
     "wax_spray": {
      "label": "Wax xịt nhanh",
      "price": [
-      200,
+      150,
       400
      ],
-     "brands": "Meguiar's Quik Wax, Turtle Wax"
+     "eco": "Turtle Wax, Sonax, Liqui Moly",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "trigger"
     },
     "sealant": {
      "label": "Phủ nano dạng xịt",
      "price": [
-      400,
+      250,
       900
      ],
-     "brands": "Gyeon CanCoat, CarPro Reload, Sonax"
+     "eco": "Sonax, Turtle Wax",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "trigger"
     },
     "ceramic_kit": {
      "label": "Bộ phủ ceramic tự làm",
      "price": [
-      1500,
+      900,
       3000
      ],
-     "brands": "Gtechniq Crystal Serum Light, Gyeon Mohs"
+     "eco": "Sonax, Turtle Wax",
+     "pro": "Chemical Guys, Meguiar's",
+     "ic": "box"
     },
     "trim_hard": {
      "label": "Làm mới, chống lão hoá nhựa cứng / nhựa nhám",
      "price": [
-      300,
+      200,
       500
      ],
-     "brands": "Meguiar's Ultimate Black, CarPro PERL"
+     "eco": "Sonax, Liqui Moly, 3M",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "bottle"
     },
     "trim_soft": {
      "label": "Dưỡng nhựa mềm",
      "price": [
-      250,
+      180,
       450
      ],
-     "brands": "303 Aerospace, Sonax"
+     "eco": "Sonax, Liqui Moly",
+     "pro": "Chemical Guys, Meguiar's",
+     "ic": "trigger"
     },
     "rubber": {
      "label": "Dưỡng gioăng cao su",
      "price": [
-      200,
+      150,
       350
      ],
-     "brands": "Sonax Gummi-Pflege, 303"
+     "eco": "Sonax, Liqui Moly",
+     "pro": "Chemical Guys, Meguiar's",
+     "ic": "bottle"
     },
     "glass_coat": {
      "label": "Phủ kính chống bám nước",
      "price": [
-      150,
+      120,
       350
      ],
-     "brands": "Soft99 Glaco, Rain-X"
+     "eco": "Turtle Wax, Sonax",
+     "pro": "Chemical Guys, Meguiar's",
+     "ic": "bottle"
     },
     "glass_clean": {
      "label": "Nước lau kính",
      "price": [
-      100,
+      80,
       250
      ],
-     "brands": "Sonax, Stoner Invisible Glass"
+     "eco": "3M, Sonax, Liqui Moly",
+     "pro": "Chemical Guys, Meguiar's",
+     "ic": "trigger"
     },
     "dash": {
      "label": "Dưỡng táp lô, nội thất",
      "price": [
-      250,
+      150,
       450
      ],
-     "brands": "Meguiar's Quik Interior Detailer, 303"
+     "eco": "Sonax, Liqui Moly, 3M",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "trigger"
     },
     "leather": {
      "label": "Vệ sinh + dưỡng da ghế",
      "price": [
-      300,
+      200,
       600
      ],
-     "brands": "Meguiar's Gold Class Leather, Gyeon Leather, Lexol"
+     "eco": "Sonax, Turtle Wax",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "bottle"
     },
     "wheel": {
      "label": "Vệ sinh mâm",
      "price": [
-      250,
+      180,
       450
      ],
-     "brands": "Sonax Felgen Reiniger, Meguiar's"
+     "eco": "Sonax, Liqui Moly",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "trigger"
     },
     "tyre": {
      "label": "Dưỡng lốp",
      "price": [
-      250,
+      150,
       450
      ],
-     "brands": "Meguiar's Endurance, Sonax"
+     "eco": "Sonax, Turtle Wax",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "bottle"
     },
     "silicone": {
      "label": "Silicon dưỡng nhựa mềm (xịt)",
      "price": [
-      100,
-      220
+      80,
+      250
      ],
-     "brands": "WD-40 Silicone, Sonax"
+     "eco": "Liqui Moly, Sonax, 3M",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "spray"
     },
     "hinge": {
      "label": "Dầu bôi trơn bản lề, ổ khoá",
      "price": [
-      100,
-      250
+      80,
+      200
      ],
-     "brands": "WD-40, Liqui Moly"
+     "eco": "Liqui Moly, 3M, Sonax",
+     "pro": "",
+     "ic": "spray"
     },
     "all_in_one": {
      "label": "Phủ nhựa nhám dùng chung nội – ngoại thất",
      "price": [
-      250,
+      180,
       450
      ],
-     "brands": "303 Aerospace Protectant, Meguiar's Ultimate Protectant"
+     "eco": "Sonax, Turtle Wax, Liqui Moly",
+     "pro": "Meguiar's, Chemical Guys",
+     "ic": "trigger"
     },
     "mf_big": {
      "label": "Bộ khăn microfiber 15–20 cái, đủ loại",
      "price": [
-      500,
+      400,
       1200
      ],
-     "brands": "The Rag Company, Chemical Guys, Maxshine"
+     "eco": "3M, Sonax",
+     "pro": "Chemical Guys, Meguiar's",
+     "ic": "towel"
     },
     "mf_small": {
      "label": "Bộ khăn microfiber 5–8 cái",
      "price": [
-      150,
+      120,
       400
      ],
-     "brands": "Maxshine, khăn phổ thông"
+     "eco": "3M, Sonax, Turtle Wax",
+     "pro": "Chemical Guys, Meguiar's",
+     "ic": "towel"
     },
     "foam": {
      "label": "Bình bọt tuyết + 2 xô có lưới lọc",
      "price": [
-      600,
+      400,
       1500
      ],
-     "brands": "Maxshine, Chemical Guys"
+     "eco": "Sonax",
+     "pro": "Chemical Guys",
+     "ic": "bucket"
     },
     "brushes": {
      "label": "Bộ cọ chi tiết + cọ mâm",
      "price": [
-      200,
+      150,
       500
      ],
-     "brands": "Maxshine, Chemical Guys"
+     "eco": "Sonax",
+     "pro": "Chemical Guys",
+     "ic": "brush"
     }
    },
    "kits": {

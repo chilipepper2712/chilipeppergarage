@@ -150,13 +150,14 @@
   },
   "hatch": {
    "label": "Hatchback",
-   "model": "mazda2_2013",
+   "model": "cosmo_hatch",
    "cl": [
     0.1,
     0.14
    ],
    "front": 0.61,
-   "hcg": 0.52
+   "hcg": 0.52,
+   "fallback": "mazda2_2013"
   },
   "hothatch": {
    "label": "Hatchback thể thao",
@@ -1211,6 +1212,20 @@
     15
    ],
    "note": "Cosmo low-poly cars (cosmo-art.itch.io), coupe sửa thành sedan; kéo về kích thước Civic FD. File không có trong repo."
+  },
+  "cosmo_hatch": {
+   "dims": [
+    3885,
+    1695,
+    1475
+   ],
+   "area": 2.101,
+   "tyre": [
+    185,
+    55,
+    15
+   ],
+   "note": "Cosmo low-poly cars (cosmo-art.itch.io), bản rally user sửa thành hatchback; kéo về chiều dài, chiều cao Mazda 2, bề ngang giữ tỉ lệ model. File không có trong repo."
   }
  }
 }

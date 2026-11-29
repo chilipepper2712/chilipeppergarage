@@ -60,7 +60,11 @@ for (const [k, p] of Object.entries(CAT.presets)) {
   const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = p.label; b.dataset.perfpreset = k;
   b.addEventListener("click", () => applyPreset(k)); presetEl.append(b);
 }
-document.querySelectorAll("#tiers button").forEach(b => b.addEventListener("click", () => { tier = b.dataset.tier; refresh(); window.__detailing?.render(); }));
+// tier switch lives in every "Tạm tính" box (and its two totals are clickable too)
+document.querySelector("aside").addEventListener("click", e => {
+  const b = e.target.closest("[data-tier]"); if (!b || !b.closest(".price")) return;
+  if (b.dataset.tier !== tier) { tier = b.dataset.tier; refresh(); }
+});
 
 function renderMods() {
   const c = car();
@@ -106,8 +110,12 @@ function stats() {
       Math.round(rb.kg - ra.kg) ? rb.kg < ra.kg : undefined);
   $("funFill").style.width = `${b.fun}%`; $("funVal").textContent = `${b.fun}/100`;
   // detailing (services + DIY kit) adds to the same estimate; it doesn't touch the simulator
-  const det = window.__detailing ? window.__detailing.sum(tier, G.CARS[G.state.car].body) : { total: [0, 0], lines: [] };
-  $("priceTotal").textContent = fr([b.price[0] + det.total[0], b.price[1] + det.total[1]]);
+  const det = window.__detailing ? window.__detailing.sum() : { total: [0, 0], lines: [] };
+  // both tiers at once: the same picks priced as Phổ thông and as Premium (detailing has no tiers, adds to both)
+  const both = { [tier]: b.price };
+  for (const t of ["eco", "pro"]) if (!both[t]) both[t] = M.resolve(car(), [...sel], t, ext(), CAT).price;
+  $("priceTotal").innerHTML = [["eco", "Phổ thông"], ["pro", "Premium"]].map(([t, l]) =>
+    `<div class="pt${t === tier ? " on" : ""}" data-tier="${t}"><span>${l}</span><b>${fr([both[t][0] + det.total[0], both[t][1] + det.total[1]])}</b></div>`).join("");
   const items = [...sel].map(k => [mod(k).label, M.tierOf(mod(k), tier).price]);
   const e = ext(), exteriorBits = [];
   for (const [slot, v] of [["bumper_F", e.bumper_F], ["bumper_R", e.bumper_R], ["skirt", e.skirt], ["spoiler", e.spoiler]])
@@ -122,7 +130,7 @@ function stats() {
 }
 
 function refresh() {
-  document.querySelectorAll("#tiers button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tier === tier));
+  document.querySelectorAll(".ptier [data-tier]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tier === tier));
   document.querySelectorAll("#presetChips [data-perfpreset]").forEach(b => b.setAttribute("aria-pressed", b.dataset.perfpreset === preset));
   renderMods(); syncSuspension(); stats(); renderCompare();
 }
