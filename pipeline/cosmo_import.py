@@ -53,9 +53,12 @@ def pixel_texture(ob, png):
     import build_car as BC
     from PIL import Image
     me = ob.data
-    old = me.uv_layers.active
+    old = [u.name for u in me.uv_layers]
     size, _ = BC.uv1_unwrap(ob)
-    me.uv_layers.remove(me.uv_layers[old.name]) if old.name != "UV1_atlas" else None
+    # keep only the new atlas: the viewer attaches textures itself and always samples the FIRST uv set
+    for n_ in old:
+        if n_ in me.uv_layers and n_ != "UV1_atlas": me.uv_layers.remove(me.uv_layers[n_])
+    assert [u.name for u in me.uv_layers] == ["UV1_atlas"], [u.name for u in me.uv_layers]
     me.attributes.new("ring_v", "FLOAT", "POINT")                 # raster() reads it; unused here
     fid, P, V, EDGE, EOTH, fN = BC.raster(ob, size, "UV1_atlas")
     role = np.zeros(len(me.polygons), int); me.attributes["role"].data.foreach_get("value", role)
