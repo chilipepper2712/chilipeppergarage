@@ -91,9 +91,8 @@ async function setRoom(mode) {
     G.scene.background = new THREE.Color("#050505");
   }
   document.querySelectorAll("#rooms [data-room]").forEach(b => b.setAttribute("aria-pressed", b.dataset.room === mode));
-  const tab = document.querySelector('.tabs [data-tab="aero"]');
-  tab.hidden = !t;
-  (t ? tab : document.querySelector('.tabs [data-tab="ext"]')).click();
+  aeroAvailable(t);
+  if (t) document.querySelector('.tabs [data-tab="aero"]').click();   // the tab stays; only entering the room opens it
 }
 
 function applyDark() {
@@ -348,6 +347,10 @@ function render() {
 // only the tunnel button is handled here; Xưởng / Phụ tùng độ / Dyno live in views.js, which calls back into setRoom
 document.querySelector('#rooms [data-room="tunnel"]').addEventListener("click", () => setRoom("tunnel"));
 window.__tunnel = { setRoom };
+// the Khí động tab is always there; outside the tunnel its controls rest and a note offers the room
+function aeroAvailable(on) { $("aeroOff").hidden = on; $("tab-aero").classList.toggle("off", !on); }
+aeroAvailable(false);
+$("aeroGo").addEventListener("click", () => document.querySelector('#rooms [data-room="tunnel"]').click());
 $("wind").addEventListener("input", e => { wind = +e.target.value; lineMat.uniforms.uWind.value = wind / 100; render(); });
 $("tDark").addEventListener("change", e => { darkMode = e.target.checked; applyDark(); });
 $("tSmoke").addEventListener("change", e => { smokeOn = e.target.checked; if (smoke) smoke.visible = smokeOn; });

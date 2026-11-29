@@ -66,15 +66,16 @@ python3 viewer/build_bundle.py                       # gói mọi thứ vào vie
   ```
 
 ## 4. Kiến trúc viewer
-`viewer/index.src.html` cộng các module, `build_bundle.py` gói tất cả thành `index.html`. Thứ tự nạp: `perf/*.js` (script thường) → `perf-ui.js` → `tunnel.js` → `wall.js` → `dyno.js` → `views.js`.
+`viewer/index.src.html` cộng các module, `build_bundle.py` gói tất cả thành `index.html`. Thứ tự nạp: `perf/*.js` (script thường) → `perf-ui.js` → `detailing.js` → `tunnel.js` → `wall.js` → `dyno.js` → `views.js`.
 
 **Từng file:**
 - `index.src.html`:
   - cảnh, đèn có bộ điều độ sáng (`dimReg`, các nhóm `amb / neon / tube0 / tube1 / key / work / fill`);
   - màn mở đầu: garage trống → chọn xe → đèn chớp lần lượt → thẻ ngân sách **Ớt lên đồ**;
-  - layout: thông tin xe góc trái trên, nút hiển thị (PS1 / 15-bit / Đèn / Xoay) góc phải trên (không còn biển số), 4 nút vị trí góc phải dưới, các tab bên dưới (Ngoại thất / Hiệu năng / So sánh / Khí động). Cột 4 tab Ngoại thất là cụm tạm tính, chép từ tab Hiệu năng (`priceTotalX`…);
+  - layout: thông tin xe góc trái trên, nút hiển thị (PS1 / 15-bit / Đèn / Xoay) góc phải trên (không còn biển số), 4 nút vị trí góc phải dưới, các tab bên dưới (Ngoại thất / Hiệu năng / So sánh / Khí động). 5 tab cố định: Ngoại thất / Hiệu năng / Detailing / So sánh / Khí động. Dải Gói độ nằm trong tab Hiệu năng; nút Phổ thông / Premium ở thanh tab (đổi giá cả đồ độ, mâm, dịch vụ detailing). Tab Khí động ngoài hầm gió: nút điều khiển khoá, có nút "Vào Hầm gió" (người dùng tự bấm, camera không tự chạy). Cụm tạm tính có ở tab Ngoại thất (`…X`), Hiệu năng, Detailing (`…Y`), cùng một số;
   - khổ ≤ 1280 px (iPad ngang): thanh tab giữ một hàng, dải chip gói độ cuộn ngang.
 - `perf-ui.js`: tab Hiệu năng và So sánh, chạy dyno và drag (bảng kết quả `#results`), các gói độ, gọi bộ chọn đồ theo ngân sách.
+- `detailing.js`: tab Detailing. Dịch vụ tại tiệm (phủ gầm, dán phim, phủ nano/ceramic) theo mức Phổ thông / Premium, nhân hệ số cỡ xe; góc DIY 3 bộ (Lười 4 món, Dân chuyên 13, Hardcore 24) từ `perf/parts.json → detailing`. Cộng vào tạm tính qua `window.__detailing.sum()`, không đụng bộ mô phỏng. Giá và thương hiệu là ước lượng, chưa có nguồn (~).
 - `tunnel.js`: hầm gió (luồng khói, số khí động). Chỉ nhận nút `tunnel`; xuất ra `window.__tunnel.setRoom`.
 - `wall.js`: pegboard. Món được chọn treo lên bảng, hộp và lốp đứng dưới chân bảng. Rê chuột hoặc chạm hiện thẻ; chạm để ghim, trong thẻ có nút thùng rác để gỡ.
 - `dyno.js`: phòng dyno riêng (như hầm gió). Vào phòng là xe lái từ cửa cuốn thẳng lên con lăn (thời gian tính theo frame, chặn dt để lần đầu biên dịch shader không làm xe nhảy cóc), bánh quay theo quãng đường. Màn hình console và màn treo tường là canvas tự vẽ (lúc chờ tự chuyển trang, lúc đo hiện số thật từ `window.__dynoRun`); bánh quay khi đo. Xuất `window.__dyno` (`enter`, `leave`, `ready`).

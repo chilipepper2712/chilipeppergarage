@@ -74,6 +74,20 @@ body.collapsed #collapseBtn .ic { transform: rotate(180deg); }
 .iconbtn:hover { color: var(--fg); border-color: var(--muted); }
 .tabpane { flex: 1; min-height: 0; display: grid; gap: 0 18px; padding-block: 12px; }
 .tabpane[hidden] { display: none !important; }
+/* a full-width row above a pane's columns (build presets, the wind-tunnel note) */
+.tabpane:has(> .panehead) { grid-template-rows: auto minmax(0, 1fr); }
+.panehead { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-width: 0; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.panehead .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.panehead .chip { white-space: nowrap; flex: none; }
+.panehead > span { font-size: 13px; color: var(--muted); }
+.panehead .ghost { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; }
+#aeroOff[hidden] { display: none !important; }
+#tab-aero.off .col { opacity: .45; pointer-events: none; }
+#tab-aero:not(:has(#aeroOff:not([hidden]))) { grid-template-rows: minmax(0, 1fr); }
+.det-diy { grid-column: span 2; }
+#detKits { grid-auto-flow: column; }
+table.det-items td:first-child { white-space: normal; }
+table.det-items td small { display: block; color: var(--muted); font: 11px var(--font-data); }
 body.collapsed .tabpane { display: none !important; }
 .cols4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -237,9 +251,6 @@ table.slip td { text-align: right; padding: 3px 6px; }
   .chip { padding: 6px 9px; }
   .tabbar { flex-wrap: nowrap; }
   .tabbar .grow { display: none; }
-  .tabbar .tool:has(#presetChips) { flex: 1 1 0; min-width: 0; justify-content: flex-end; }
-  #presetChips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  #presetChips .chip { white-space: nowrap; flex: none; }
 }
 @media (max-width: 760px) {
   .cols4, .cols3, .cols2 { grid-template-columns: minmax(0, 1fr); }
@@ -379,11 +390,11 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
     <div class="tabs" role="tablist">
       <button type="button" role="tab" data-tab="ext" aria-selected="true"><i data-ic="car"></i>Ngoại thất</button>
       <button type="button" role="tab" data-tab="perf" aria-selected="false"><i data-ic="gauge"></i>Hiệu năng</button>
+      <button type="button" role="tab" data-tab="det" aria-selected="false"><i data-ic="spray"></i>Detailing</button>
       <button type="button" role="tab" data-tab="cmp" aria-selected="false"><i data-ic="bars"></i>So sánh</button>
-      <button type="button" role="tab" data-tab="aero" aria-selected="false" hidden><i data-ic="wind"></i>Khí động</button>
+      <button type="button" role="tab" data-tab="aero" aria-selected="false"><i data-ic="wind"></i>Khí động</button>
     </div>
     <span class="grow"></span>
-    <div class="tool"><h2 class="label">Gói độ</h2><div class="chips" id="presetChips"></div></div>
     <div class="tool"><div class="seg small" id="tiers"><button type="button" data-tier="eco">Phổ thông</button><button type="button" data-tier="pro">Premium</button></div></div>
     <button type="button" class="iconbtn" id="collapseBtn" aria-expanded="true" aria-label="Thu gọn bảng"><i data-ic="chev"></i></button>
   </div>
@@ -421,6 +432,7 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
   </div>
 
   <div id="tab-perf" class="tabpane cols4" hidden>
+    <div class="panehead"><h2 class="label">Gói độ</h2><div class="chips" id="presetChips"></div></div>
     <div class="col">
       <div class="stats" id="stats"></div>
       <div class="funbar"><span class="label">Lái vui</span><div class="bar"><i id="funFill"></i></div><span class="val" id="funVal"></span></div>
@@ -448,6 +460,30 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
     </div>
   </div>
 
+  <div id="tab-det" class="tabpane cols4" hidden>
+    <div class="col">
+      <section><h2 class="label">Dịch vụ tại tiệm</h2><div class="mods" id="detServices"></div></section>
+      <p class="hint">Giá cho sedan; xe lớn hơn tính theo cỡ xe. Đổi Phổ thông / Premium ở góc phải.</p>
+    </div>
+    <div class="col det-diy">
+      <section>
+        <div class="line"><h2 class="label">Góc detailing DIY</h2><span class="val" id="detKitSum"></span></div>
+        <div class="seg" id="detKits" role="group" aria-label="Bộ đồ DIY"></div>
+        <p class="hint" id="detKitNote"></p>
+        <div class="tablewrap"><table class="slip det-items" id="detItems"></table></div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="price">
+        <span class="label"><i data-ic="tag"></i> Tạm tính</span>
+        <b id="priceTotalY">0 tr</b>
+        <div class="price-break" id="priceBreakY"></div>
+        <div class="dk-list" id="dkListY"></div>
+      </section>
+      <details class="more"><summary>Về giá</summary><p class="note">Giá và thương hiệu là ước lượng thị trường Việt Nam, chưa có nguồn đối chiếu (~). Dịch vụ tính cả công; đồ DIY tính theo chai / bộ, chưa gồm công.</p></details>
+    </div>
+  </div>
+
   <div id="tab-cmp" class="tabpane cols2" hidden>
     <div class="col">
       <section>
@@ -465,6 +501,7 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
   </div>
 
   <div id="tab-aero" class="tabpane cols3" hidden>
+    <div class="panehead" id="aeroOff"><span>Số khí động được đo trên xe trong Hầm gió.</span><button type="button" class="ghost" id="aeroGo"><i data-ic="fan"></i>Vào Hầm gió</button></div>
     <div class="col">
       <section>
         <div class="line"><h2 class="label">Tốc độ gió</h2><span class="val" id="windVal">100 km/h</span></div>
@@ -515,6 +552,7 @@ button.run:disabled { opacity: .45; cursor: not-allowed; }
     square: '<rect x="4.5" y="6.5" width="15" height="11" rx="1"/>',
     smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.2a4.6 4.6 0 0 0 7 0M9 9.6h.01M15 9.6h.01"/>',
     spark: '<path d="M12 3.5l2 5.6 5.5 2.4-5.5 2.4-2 5.6-2-5.6-5.5-2.4 5.5-2.4z"/><path d="M19 3.5v3M17.5 5h3"/>',
+    spray: '<path d="M8 10h7v10.5H8z"/><path d="M9.5 10V7h4v3M13.5 7.5h3l1-1.5"/><path d="M19.5 5h.01M19.5 8h.01M21 6.5h.01"/>',
     trash: '<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5.5M14 11v5.5"/>',
     q: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/>',
   };

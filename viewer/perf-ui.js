@@ -60,7 +60,7 @@ for (const [k, p] of Object.entries(CAT.presets)) {
   const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = p.label; b.dataset.perfpreset = k;
   b.addEventListener("click", () => applyPreset(k)); presetEl.append(b);
 }
-document.querySelectorAll("#tiers button").forEach(b => b.addEventListener("click", () => { tier = b.dataset.tier; refresh(); }));
+document.querySelectorAll("#tiers button").forEach(b => b.addEventListener("click", () => { tier = b.dataset.tier; refresh(); window.__detailing?.render(); }));
 
 function renderMods() {
   const c = car();
@@ -105,17 +105,20 @@ function stats() {
     tile("weight", "Khối lượng", `${T(EST(k, "kerb") || Math.round(rb.kg - ra.kg) !== 0)}${Math.round(rb.kg)} kg`, Math.round(rb.kg - ra.kg) ? `${rb.kg > ra.kg ? "+" : "−"}${Math.abs(Math.round(rb.kg - ra.kg))} kg` : "= zin",
       Math.round(rb.kg - ra.kg) ? rb.kg < ra.kg : undefined);
   $("funFill").style.width = `${b.fun}%`; $("funVal").textContent = `${b.fun}/100`;
-  $("priceTotal").textContent = fr(b.price);
+  // detailing (services + DIY kit) adds to the same estimate; it doesn't touch the simulator
+  const det = window.__detailing ? window.__detailing.sum(tier, G.CARS[G.state.car].body) : { total: [0, 0], lines: [] };
+  $("priceTotal").textContent = fr([b.price[0] + det.total[0], b.price[1] + det.total[1]]);
   const items = [...sel].map(k => [mod(k).label, M.tierOf(mod(k), tier).price]);
   const e = ext(), exteriorBits = [];
   for (const [slot, v] of [["bumper_F", e.bumper_F], ["bumper_R", e.bumper_R], ["skirt", e.skirt], ["spoiler", e.spoiler]])
     if (CAT.body[slot] && CAT.body[slot][v]) exteriorBits.push(CAT.body[slot][v].price);
   if (e.wheel !== "stock") exteriorBits.push(M.tierOf(CAT.wheels[e.wheel], tier).price);
   const exSum = exteriorBits.reduce((a, p) => [a[0] + p[0], a[1] + p[1]], [0, 0]);
-  $("priceBreak").innerHTML = items.length || exSum[1] ? items.map(([l, p]) => `${l}: ${fr(p)}`).join("<br>") + (exSum[1] ? `${items.length ? "<br>" : ""}Ngoại thất: ${fr(exSum)}` : "") : "Chưa chọn món nào.";
+  const lines = [...items.map(([l, p]) => `${l}: ${fr(p)}`), ...(exSum[1] ? [`Ngoại thất: ${fr(exSum)}`] : []), ...det.lines];
+  $("priceBreak").innerHTML = lines.length ? lines.join("<br>") : "Chưa chọn món nào.";
   $("dkList").innerHTML = b.dk.length ? b.dk.map(d => `<span class="dk-${d.level}">${FLAG}</span> ${d.label}: ${CAT.dk[d.level].toLowerCase()}${d.note ? `, ${d.note}` : ""}`).join("<br>")
     : (items.length ? '<span class="dk-pass">' + FLAG + "</span> Cả bản độ qua đăng kiểm." : "");
-  for (const id of ["priceTotal", "priceBreak", "dkList"]) $(id + "X").innerHTML = $(id).innerHTML;   // the same estimate on the exterior tab
+  for (const id of ["priceTotal", "priceBreak", "dkList"]) for (const sfx of ["X", "Y"]) $(id + sfx).innerHTML = $(id).innerHTML;   // the same estimate on the exterior / detailing tabs
 }
 
 function refresh() {
@@ -386,7 +389,7 @@ $("runDyno").addEventListener("click", async () => {
 $("runDrag").addEventListener("click", runDrag);
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
-  for (const t of ["ext", "perf", "cmp", "aero"]) $(`tab-${t}`).hidden = b.dataset.tab !== t;
+  for (const t of ["ext", "perf", "det", "cmp", "aero"]) $(`tab-${t}`).hidden = b.dataset.tab !== t;
   stats(); renderCompare();
 }));
 // exterior presets only touch body kit / wheels; ride height stays with the suspension pick
@@ -410,7 +413,7 @@ function applyBuild(keys, extOver) {
   Object.assign(G.state, extOver);
   return G.apply().then(() => { preset = null; refresh(); });
 }
-window.__perf = { cars: CARS, current: () => current(), stock: () => stockOf(G.state.car),
+window.__perf = { cars: CARS, current: () => current(), stock: () => stockOf(G.state.car), tier: () => tier, refreshPrice: () => stats(),
   variant: over => M.resolve(car(), [...sel], tier, { ...ext(), ...over }, CAT),
   plan: (budget, goals) => GaragePlanner.plan(car(), CAT, budget, goals, tier),
   applyBuild, label: key => mod(key).label,

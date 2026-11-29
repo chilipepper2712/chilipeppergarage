@@ -55,6 +55,7 @@ out = out.replace("<!--PERF-->", "<script>" + (ROOT / "perf/sim.js").read_text()
                   + '<script id="perfdata" type="application/json">' + json.dumps(perf, ensure_ascii=False).replace("</", "<\\/") + "</script>")
 assert out.rstrip().endswith("</script>")
 out = out.rstrip() + '\n<script type="module">\n' + (ROOT / "viewer/perf-ui.js").read_text() + "</script>\n"
+out = out.rstrip() + '\n<script type="module">\n' + (ROOT / "viewer/detailing.js").read_text() + "</script>\n"
 out = out.rstrip() + '\n<script type="module">\n' + (ROOT / "viewer/tunnel.js").read_text() + "</script>\n"
 out = out.rstrip() + '\n<script type="module">\n' + (ROOT / "viewer/wall.js").read_text() + "</script>\n"
 out = out.rstrip() + '\n<script type="module">\n' + (ROOT / "viewer/dyno.js").read_text() + "</script>\n"

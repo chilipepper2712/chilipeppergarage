@@ -1165,5 +1165,365 @@
     "clr": -0.2
    }
   }
+ },
+ "detailing": {
+  "_note": "Giá ước lượng thị trường Việt Nam 2026, chưa có nguồn (~). Dịch vụ tính cho sedan, xe lớn nhân hệ số size. Đồ DIY tính bằng nghìn đồng mỗi chai / bộ.",
+  "size": {
+   "sedan": 1.0,
+   "hatch": 0.95,
+   "hothatch": 0.95,
+   "suv": 1.2,
+   "mpv": 1.25,
+   "pickup": 1.3
+  },
+  "services": [
+   {
+    "key": "undercoat",
+    "label": "Phủ gầm",
+    "dk": "pass",
+    "note": "Chống gỉ, bớt ồn vọng từ gầm.",
+    "tiers": {
+     "eco": {
+      "price": [
+       1.2,
+       2
+      ],
+      "brand": "Phủ gầm cao su non phổ thông"
+     },
+     "pro": {
+      "price": [
+       2.5,
+       4
+      ],
+      "brand": "Tectyl, 3M"
+     }
+    }
+   },
+   {
+    "key": "tint",
+    "label": "Dán phim cách nhiệt",
+    "dk": "warn",
+    "note": "Kính lái nên chọn phim sáng; phim quá tối dễ bị nhắc khi đăng kiểm.",
+    "tiers": {
+     "eco": {
+      "price": [
+       4,
+       8
+      ],
+      "brand": "Ntech, phim phổ thông"
+     },
+     "pro": {
+      "price": [
+       12,
+       30
+      ],
+      "brand": "3M Crystalline, Llumar, V-Kool"
+     }
+    }
+   },
+   {
+    "key": "coating",
+    "label": "Phủ nano / ceramic tại tiệm",
+    "dk": "pass",
+    "note": "Thường gồm rửa, tẩy bề mặt và đánh bóng nhẹ trước khi phủ.",
+    "tiers": {
+     "eco": {
+      "price": [
+       3,
+       6
+      ],
+      "brand": "Ceramic 1 lớp, hãng phổ thông"
+     },
+     "pro": {
+      "price": [
+       10,
+       25
+      ],
+      "brand": "Gtechniq, Gyeon, Ceramic Pro (nhiều lớp)"
+     }
+    }
+   }
+  ],
+  "diy": {
+   "items": {
+    "shampoo": {
+     "label": "Nước rửa xe pH trung tính",
+     "price": [
+      150,
+      400
+     ],
+     "brands": "Meguiar's Gold Class, Sonax, Chemical Guys"
+    },
+    "tar": {
+     "label": "Tẩy nhựa đường, keo",
+     "price": [
+      180,
+      350
+     ],
+     "brands": "Sonax, Turtle Wax"
+    },
+    "iron": {
+     "label": "Tẩy bụi sắt, bụi phanh",
+     "price": [
+      350,
+      650
+     ],
+     "brands": "CarPro IronX, Gyeon Iron"
+    },
+    "clay": {
+     "label": "Đất sét tẩy bề mặt sơn",
+     "price": [
+      300,
+      600
+     ],
+     "brands": "Meguiar's Smooth Surface, Sonax"
+    },
+    "lube": {
+     "label": "Dung dịch bôi trơn đất sét / lau nhanh",
+     "price": [
+      250,
+      450
+     ],
+     "brands": "CarPro, Meguiar's Quik Detailer"
+    },
+    "compound": {
+     "label": "Kem đánh bóng (cắt + hoàn thiện)",
+     "price": [
+      500,
+      1000
+     ],
+     "brands": "Meguiar's M105/M205, Menzerna"
+    },
+    "polisher": {
+     "label": "Máy đánh bóng DA + pad",
+     "price": [
+      2500,
+      6000
+     ],
+     "brands": "Rupes, Maxshine, Shinemate"
+    },
+    "wax_paste": {
+     "label": "Wax carnauba dạng sáp",
+     "price": [
+      500,
+      900
+     ],
+     "brands": "Meguiar's Ultimate Wax, Collinite 476S"
+    },
+    "wax_spray": {
+     "label": "Wax xịt nhanh",
+     "price": [
+      200,
+      400
+     ],
+     "brands": "Meguiar's Quik Wax, Turtle Wax"
+    },
+    "sealant": {
+     "label": "Phủ nano dạng xịt",
+     "price": [
+      400,
+      900
+     ],
+     "brands": "Gyeon CanCoat, CarPro Reload, Sonax"
+    },
+    "ceramic_kit": {
+     "label": "Bộ phủ ceramic tự làm",
+     "price": [
+      1500,
+      3000
+     ],
+     "brands": "Gtechniq Crystal Serum Light, Gyeon Mohs"
+    },
+    "trim_hard": {
+     "label": "Làm mới, chống lão hoá nhựa cứng / nhựa nhám",
+     "price": [
+      300,
+      500
+     ],
+     "brands": "Meguiar's Ultimate Black, CarPro PERL"
+    },
+    "trim_soft": {
+     "label": "Dưỡng nhựa mềm",
+     "price": [
+      250,
+      450
+     ],
+     "brands": "303 Aerospace, Sonax"
+    },
+    "rubber": {
+     "label": "Dưỡng gioăng cao su",
+     "price": [
+      200,
+      350
+     ],
+     "brands": "Sonax Gummi-Pflege, 303"
+    },
+    "glass_coat": {
+     "label": "Phủ kính chống bám nước",
+     "price": [
+      150,
+      350
+     ],
+     "brands": "Soft99 Glaco, Rain-X"
+    },
+    "glass_clean": {
+     "label": "Nước lau kính",
+     "price": [
+      100,
+      250
+     ],
+     "brands": "Sonax, Stoner Invisible Glass"
+    },
+    "dash": {
+     "label": "Dưỡng táp lô, nội thất",
+     "price": [
+      250,
+      450
+     ],
+     "brands": "Meguiar's Quik Interior Detailer, 303"
+    },
+    "leather": {
+     "label": "Vệ sinh + dưỡng da ghế",
+     "price": [
+      300,
+      600
+     ],
+     "brands": "Meguiar's Gold Class Leather, Gyeon Leather, Lexol"
+    },
+    "wheel": {
+     "label": "Vệ sinh mâm",
+     "price": [
+      250,
+      450
+     ],
+     "brands": "Sonax Felgen Reiniger, Meguiar's"
+    },
+    "tyre": {
+     "label": "Dưỡng lốp",
+     "price": [
+      250,
+      450
+     ],
+     "brands": "Meguiar's Endurance, Sonax"
+    },
+    "silicone": {
+     "label": "Silicon dưỡng nhựa mềm (xịt)",
+     "price": [
+      100,
+      220
+     ],
+     "brands": "WD-40 Silicone, Sonax"
+    },
+    "hinge": {
+     "label": "Dầu bôi trơn bản lề, ổ khoá",
+     "price": [
+      100,
+      250
+     ],
+     "brands": "WD-40, Liqui Moly"
+    },
+    "all_in_one": {
+     "label": "Phủ nhựa nhám dùng chung nội – ngoại thất",
+     "price": [
+      250,
+      450
+     ],
+     "brands": "303 Aerospace Protectant, Meguiar's Ultimate Protectant"
+    },
+    "mf_big": {
+     "label": "Bộ khăn microfiber 15–20 cái, đủ loại",
+     "price": [
+      500,
+      1200
+     ],
+     "brands": "The Rag Company, Chemical Guys, Maxshine"
+    },
+    "mf_small": {
+     "label": "Bộ khăn microfiber 5–8 cái",
+     "price": [
+      150,
+      400
+     ],
+     "brands": "Maxshine, khăn phổ thông"
+    },
+    "foam": {
+     "label": "Bình bọt tuyết + 2 xô có lưới lọc",
+     "price": [
+      600,
+      1500
+     ],
+     "brands": "Maxshine, Chemical Guys"
+    },
+    "brushes": {
+     "label": "Bộ cọ chi tiết + cọ mâm",
+     "price": [
+      200,
+      500
+     ],
+     "brands": "Maxshine, Chemical Guys"
+    }
+   },
+   "kits": {
+    "luoi": {
+     "label": "Lười",
+     "note": "Bốn chai, xịt là xong.",
+     "items": [
+      "wax_spray",
+      "all_in_one",
+      "leather",
+      "silicone"
+     ]
+    },
+    "danchuyen": {
+     "label": "Dân chuyên",
+     "note": "Rửa, tẩy bề mặt, phủ xịt và dưỡng đủ nội – ngoại thất.",
+     "items": [
+      "shampoo",
+      "tar",
+      "clay",
+      "lube",
+      "sealant",
+      "trim_hard",
+      "rubber",
+      "glass_coat",
+      "dash",
+      "leather",
+      "wheel",
+      "tyre",
+      "mf_small"
+     ]
+    },
+    "hardcore": {
+     "label": "Hardcore",
+     "note": "Mỗi việc một chai chuyên dụng, có máy đánh bóng và bộ ceramic.",
+     "items": [
+      "shampoo",
+      "foam",
+      "tar",
+      "iron",
+      "clay",
+      "lube",
+      "compound",
+      "polisher",
+      "wax_paste",
+      "sealant",
+      "ceramic_kit",
+      "trim_hard",
+      "trim_soft",
+      "rubber",
+      "glass_clean",
+      "glass_coat",
+      "dash",
+      "leather",
+      "wheel",
+      "tyre",
+      "silicone",
+      "hinge",
+      "brushes",
+      "mf_big"
+     ]
+    }
+   }
+  }
  }
 }
